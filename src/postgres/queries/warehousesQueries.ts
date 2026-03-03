@@ -4,8 +4,7 @@ import { getCurrentDate } from "#common/date.js";
 
 const warehouses = "warehouses";
 
-class WarehousesQueries
-{
+class WarehousesQueries {
     public static async insert(db: Knex, list: Warehouse[], date: string) {
         if (!list.length) return;
 
@@ -16,7 +15,22 @@ class WarehousesQueries
     }
 
     public static async getByDate(db: Knex, date: string = getCurrentDate()) {
-        return await db.select().from(warehouses).where("date", date);
+        return await db
+            .select(
+                "boxDeliveryBase",
+                "boxDeliveryCoefExpr",
+                "boxDeliveryLiter",
+                "boxDeliveryMarketplaceBase",
+                "boxDeliveryMarketplaceCoefExpr",
+                "boxDeliveryMarketplaceLiter",
+                "boxStorageBase",
+                "boxStorageCoefExpr",
+                "boxStorageLiter",
+                "geoName",
+                "warehouseName"
+            )
+            .from(warehouses)
+            .where("date", date);
     }
 }
 

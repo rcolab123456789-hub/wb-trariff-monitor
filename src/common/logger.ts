@@ -7,13 +7,13 @@ class Logger {
         [TypeLog.info]: "Info"
     };
 
-    public static Log(type: TypeLog, message: string) {
+    public static log(type: TypeLog, message: string) {
         console.log(`[${this.textType[type]} ${getCurrentDateTime()}] ${message}`);
     }
 
-    public static Error(message: string) { return this.Log(TypeLog.error, message) }
+    public static error(message: string) { return this.log(TypeLog.error, message) }
 
-    public static Info(message: string) { return this.Log(TypeLog.info, message) }
+    public static info(message: string) { return this.log(TypeLog.info, message) }
 }
 
 export default Logger;
