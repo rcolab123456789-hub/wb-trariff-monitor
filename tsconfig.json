@@ -18,7 +18,7 @@
     },
     "include": [
         "src/**/*.ts",
-        "src/**/*.js",
+        "src/**/*.js", "src/types/intervalActionsts",
     ],
     "exclude": [
         "node_modules",

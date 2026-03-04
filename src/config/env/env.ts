@@ -19,6 +19,15 @@ const envSchema = z.object({
             .regex(/^[0-9]+$/)
             .transform((value) => parseInt(value)),
     ]),
+    WB_KEY: z.string(),
+    WB_MONITOR_TIMEOUT_REQUEST_DATA: z
+        .string()
+        .regex(/^[0-9]+$/)
+        .transform((value) => parseInt(value)),
+    WB_MONITOR_TIMEOUT_UPDATE_GOOGLE_SHEETS: z
+        .string()
+        .regex(/^[0-9]+$/)
+        .transform((value) => parseInt(value)),
 });
 
 const env = envSchema.parse({
@@ -29,6 +38,9 @@ const env = envSchema.parse({
     POSTGRES_PASSWORD: process.env.POSTGRES_PASSWORD,
     NODE_ENV: process.env.NODE_ENV,
     APP_PORT: process.env.APP_PORT,
+    WB_KEY: process.env.WB_KEY,
+    WB_MONITOR_TIMEOUT_REQUEST_DATA: process.env.WB_MONITOR_TIMEOUT_REQUEST_DATA,
+    WB_MONITOR_TIMEOUT_UPDATE_GOOGLE_SHEETS: process.env.WB_MONITOR_TIMEOUT_UPDATE_GOOGLE_SHEETS
 });
 
 export default env;

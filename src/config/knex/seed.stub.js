@@ -3,13 +3,13 @@
  * @returns {Promise<void>}
  */
 export async function seed(knex) {
-    // Deletes ALL existing entries
-    const warehouses = "warehouses";
-    await knex(warehouses).del();
-
-    /*await knex("table_name").insert([
-        { id: 1, colName: "rowValue1" },
-        { id: 2, colName: "rowValue2" },
-        { id: 3, colName: "rowValue3" },
-    ]);*/
+    const spreedsheets = "spreedsheets";
+    await knex.del().from(spreedsheets);
+    await knex.insert([
+        { id: "1hCIN-vLkGHPvZ8FBV0LjxTjfsHrXPGvUzepHg7GA6lA" },
+        { id: "1frKrCK6I7rFO6sVbkTacw3V_H-QnXhov7OiGf35QKW0" },
+        { id: "1myMdikVRFMKeewptYrMwAXzSvkPpjED7TYcDDvamEcs" },
+        { id: "13wk4goxWSjipyTi8l9hZ9iSazZjB178fyM4Vx5wFKF8" },
+    ])
+        .into(spreedsheets);
 }
