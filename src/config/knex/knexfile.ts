@@ -28,6 +28,7 @@ const knegConfigs: Record<typeof NODE_ENV, Knex.Config> = {
             max: 10,
         },
         migrations: {
+            stub: 'src/config/knex/migration.stub.js',
             directory: "./src/postgres/migrations",
             tableName: "migrations",
             extension: "ts",

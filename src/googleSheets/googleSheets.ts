@@ -21,14 +21,14 @@ class GoogleSheets {
     }
 
     public updateList(data: string[][]) {
-        let countRows = Math.ceil(data.length / this.spreadsheetIds.length);
-
-        this.spreadsheetIds.forEach((spreadsheetId, i) => {
-            this.update(spreadsheetId, data.slice(i * countRows, (i + 1) * countRows));
+        this.spreadsheetIds.forEach((spreadsheetId) => {
+            this.update(spreadsheetId, data);
         });
     }
 
     public async update(spreadsheetId: string, data: string[][]) {
+        if (!data.length) return;
+
         await this.service.spreadsheets.values.clear({ 
             spreadsheetId,
             range: `${this.listName}!A2:Z`
@@ -46,7 +46,7 @@ class GoogleSheets {
             }
         });
 
-        Logger.info(`Данные Google Sheets '${spreadsheetId}' обновлены результат: ${result.statusText}`);
+        Logger.info(`Данные Google Sheets обновлены (id: '${spreadsheetId}', результат: ${result.statusText})`);
     }
 }
 

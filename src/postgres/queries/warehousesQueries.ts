@@ -1,4 +1,4 @@
-import { Knex } from "knex";
+import knex, { Knex } from "knex";
 import Warehouse from "../../types/warehouse.js";
 import { getCurrentDate } from "#common/date.js";
 
@@ -9,13 +9,17 @@ class WarehousesQueries {
         if (!list.length) return;
 
         list.forEach(item => item.date = date);
-        await db.del().from(warehouses).where("date", date);
 
-        await db.insert(list).into(warehouses);
+        await db(warehouses).del().where("date", date);
+        await db(warehouses).insert(list);
+    }
+
+    private static getOrderCoefColumn(column: string) {
+        return `(case when pg_input_is_valid("${column}", 'decimal') then "${column}"::decimal else 0 end)`;
     }
 
     public static async getByDate(db: Knex, date: string = getCurrentDate()) {
-        return await db
+        return await db(warehouses)
             .select(
                 "boxDeliveryBase",
                 "boxDeliveryCoefExpr",
@@ -29,8 +33,12 @@ class WarehousesQueries {
                 "geoName",
                 "warehouseName"
             )
-            .from(warehouses)
-            .where("date", date);
+            .where("date", date)
+            .orderByRaw([
+                this.getOrderCoefColumn('boxDeliveryCoefExpr'),
+                this.getOrderCoefColumn('boxDeliveryMarketplaceCoefExpr'),
+                this.getOrderCoefColumn('boxStorageCoefExpr')
+            ].join(', '));
     }
 }
 
