@@ -1,3 +1,4 @@
+/** Базовый класс для действий, которые повторяются через заданный интервал */
 class IntervalAction {
     timeout: number;
     
@@ -9,6 +10,7 @@ class IntervalAction {
     protected action() { }
 
     public run() {
+        this.action();
         setInterval(this.action, this.timeout);
     }
 }

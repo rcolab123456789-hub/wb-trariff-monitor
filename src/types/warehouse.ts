@@ -1,3 +1,4 @@
+/** Данные о тарифах */
 type Warehouse = {
     id: number,
     boxDeliveryBase: number,

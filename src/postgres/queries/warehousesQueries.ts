@@ -4,6 +4,7 @@ import { getCurrentDate } from "#common/date.js";
 
 const warehouses = "warehouses";
 
+/** Запросы тарифам */
 class WarehousesQueries {
     public static async insert(db: Knex, list: Warehouse[], date: string) {
         if (!list.length) return;
@@ -14,10 +15,12 @@ class WarehousesQueries {
         await db(warehouses).insert(list);
     }
 
+    /** Для сортировки по строковым данным, которые в основном содеражат числа */
     private static getOrderCoefColumn(column: string) {
         return `(case when pg_input_is_valid("${column}", 'decimal') then "${column}"::decimal else 0 end)`;
     }
 
+    /** Данные по тарифам на указанную дату (если дата не указана, то берется текущая)*/
     public static async getByDate(db: Knex, date: string = getCurrentDate()) {
         return await db(warehouses)
             .select(

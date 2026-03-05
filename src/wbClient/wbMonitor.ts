@@ -5,6 +5,7 @@ import IntervalAction from "#types/intervalAction.js";
 import WbClient from "#wbClient/wbClient.js";
 import { Knex } from "knex";
 
+/** Регулярные запросы на WB (с заданным интервалом) */
 class WbMonitor extends IntervalAction {
     private db: Knex;
     private wbClient: WbClient;
@@ -15,6 +16,7 @@ class WbMonitor extends IntervalAction {
         this.wbClient = wbClient;
     }
 
+    /** Запрос данных по тарифам и сохранение их в базе */
     protected async action() {
         try {
             Logger.info("Запрос данных...");

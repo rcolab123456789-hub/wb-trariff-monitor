@@ -1,3 +1,4 @@
+/** Запросы на WB */
 class WbClient {
     private url: string = "https://common-api.wildberries.ru/api/v1";
     private key: string;

@@ -5,6 +5,9 @@ import WarehousesQueries from "#postgres/queries/warehousesQueries.js";
 import IntervalAction from "#types/intervalAction.js";
 import { Knex } from "knex";
 
+/**
+ * Регулярное обновление spreedsheets по заданному интерввалу
+ */
 class GoogleSheetsUpdater extends IntervalAction {
     private db: Knex;
     private googleSheets: GoogleSheets;
@@ -15,10 +18,14 @@ class GoogleSheetsUpdater extends IntervalAction {
         this.googleSheets = googleSheets;
     }
 
+    /**
+     * Обновление данных о тарифах в spreedsheets по id из базы
+     */
     protected async action() {
         try {
             Logger.info("Обновление данных в Google Sheets...");
 
+            // Достаем данные по spreedsheets
             const spreedsheetIds = await SpreedsheetsQueries.getIds(this.db);
 
             if (!spreedsheetIds.length) {
@@ -26,6 +33,7 @@ class GoogleSheetsUpdater extends IntervalAction {
                 return;
             }
 
+            // Достаем данные по тарифам
             const data = await WarehousesQueries.getByDate(this.db);
 
             this.googleSheets.updateList(
