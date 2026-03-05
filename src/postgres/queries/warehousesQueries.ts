@@ -4,7 +4,7 @@ import { getCurrentDate } from "#common/date.js";
 
 const warehouses = "warehouses";
 
-/** Запросы тарифам */
+/** Запросы по тарифам */
 class WarehousesQueries {
     public static async insert(db: Knex, list: Warehouse[], date: string) {
         if (!list.length) return;

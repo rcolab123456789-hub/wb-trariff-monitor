@@ -6,7 +6,7 @@ import IntervalAction from "#types/intervalAction.js";
 import { Knex } from "knex";
 
 /**
- * Регулярное обновление spreedsheets по заданному интерввалу
+ * Регулярное обновление spreedsheets по заданному интервалу
  */
 class GoogleSheetsUpdater extends IntervalAction {
     private db: Knex;

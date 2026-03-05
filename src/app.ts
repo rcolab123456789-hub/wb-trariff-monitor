@@ -19,7 +19,7 @@ const googleSheets = new GoogleSheets(
     'stocks_coefs'
 );
 
-// Задаются действия, которые будут повторятся через заднные интервалы
+// Задаются действия, которые будут повторятся через заданные интервалы
 const actions: IntervalAction[] = [ 
     new GoogleSheetsUpdater(
         env.WB_MONITOR_TIMEOUT_UPDATE_GOOGLE_SHEETS, 
