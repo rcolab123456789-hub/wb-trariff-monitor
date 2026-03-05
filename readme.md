@@ -23,17 +23,17 @@ npm run manage-sheet get
 
 Добавить гугл таблицу в список:
 ```bash
-npm run manage-sheet add \<id\>
+npm run manage-sheet add <id>
 ```
 
 Удалить гугл таблицу из списка:
 ```bash
-npm run manage-sheet add \<id\>
+npm run manage-sheet add <id>
 ```
 
 Отобразить данные в гугл таблицу по дате:
 ```bash
-npm run view-by-date \<id\> \<date\>
+npm run view-by-date <id> <date>
 ```
 
 Запуск базы данных:
