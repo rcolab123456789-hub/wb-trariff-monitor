@@ -16,7 +16,7 @@
         "prettier-format": "prettier --config .prettierrc.json src/**/*.js --write",
         "eslint": "eslint",
         "eslint-fix": "eslint --fix",
-        "add-sheet": "node dist/utils/addSpreadsheet.js",
+        "manage-sheet": "node dist/utils/manageSpreadsheet.js",
         "view-by-date": "node dist/utils/writeSpreadsheetByDate.js"
     },
     "imports": {

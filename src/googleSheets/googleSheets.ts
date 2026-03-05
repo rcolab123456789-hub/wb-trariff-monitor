@@ -4,24 +4,22 @@ import fs from 'fs';
 import Logger from '#common/logger.js';
 
 class GoogleSheets {
-    private spreadsheetIds: string[];
     private auth: GoogleAuth;
     private service: sheets_v4.Sheets;
     private listName: string;
 
-    constructor(credintalsPath: string, spreadsheetIds: string[], listName: string) {
+    constructor(credintalsPath: string, listName: string) {
         this.auth = new GoogleAuth({
             scopes: 'https://www.googleapis.com/auth/spreadsheets',
             credentials: JSON.parse(fs.readFileSync(credintalsPath).toString())
         });
 
         this.service = google.sheets({version: 'v4', auth: this.auth});
-        this.spreadsheetIds = spreadsheetIds;
         this.listName = listName;
     }
 
-    public updateList(data: string[][]) {
-        this.spreadsheetIds.forEach((spreadsheetId) => {
+    public updateList(spreadsheetIds: string[], data: string[][]) {
+        spreadsheetIds.forEach((spreadsheetId) => {
             this.update(spreadsheetId, data);
         });
     }

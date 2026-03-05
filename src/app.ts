@@ -6,7 +6,6 @@ import path from 'path';
 import GoogleSheetsUpdater from "#googleSheets/googleSheetsUpdater.js";
 import IntervalAction from "#types/intervalAction.js";
 import env from "#config/env/env.js";
-import SpreedsheetsQueries from "#postgres/queries/spreedsheetsQueries.js";
 
 await migrate.latest();
 await seed.run();
@@ -14,15 +13,9 @@ await seed.run();
 const client = new WbClient(env.WB_KEY);
 
 const GOOGLE_SHEETS_CREDENTIALS_PATH = path.join(process.cwd(), 'emailcredentials.json');
-const spreedsheetIds = (await SpreedsheetsQueries.getIds(knex)).map(({ id }) => id);
-
-if (!spreedsheetIds.length) {
-    throw Error("Таблица spreedsheets пуста!");
-}
 
 const googleSheets = new GoogleSheets(
     GOOGLE_SHEETS_CREDENTIALS_PATH, 
-    spreedsheetIds, 
     'stocks_coefs'
 );
 
