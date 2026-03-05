@@ -5,7 +5,16 @@
 Опрашивает WB о тарифах (Тарифы для коробов) с заданным интервалом и сохраняет данные в базе, 
 также передает актуальные данные в гугл таблицы (по id заданных таблиц).
 
-Есть начальный список гугл таблиц, который может изменяться.
+Есть начальный список гугл таблиц, который может изменяться:
+
+https://docs.google.com/spreadsheets/d/1hCIN-vLkGHPvZ8FBV0LjxTjfsHrXPGvUzepHg7GA6lA
+https://docs.google.com/spreadsheets/d/1frKrCK6I7rFO6sVbkTacw3V_H-QnXhov7OiGf35QKW0
+https://docs.google.com/spreadsheets/d/1myMdikVRFMKeewptYrMwAXzSvkPpjED7TYcDDvamEcs
+https://docs.google.com/spreadsheets/d/13wk4goxWSjipyTi8l9hZ9iSazZjB178fyM4Vx5wFKF8
+
+Дополнительная таблица для тестов:
+
+https://docs.google.com/spreadsheets/d/1etWbToEgCoFfcyMoqtiM8E5WUTAy96OTA4yRY3LHSQM
 
 ## Что необходимо
 
